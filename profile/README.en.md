@@ -53,14 +53,13 @@ The next step is for Constanza to handle admissions conversations: first by chat
 ## How it is built
 
 ```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 28, "rankSpacing": 38}}}%%
 flowchart TB
-  F[Families, applicants<br/>and institutions] --> CRM[(Admissions<br/>CRM)]
-  CRM --> P[Commercial<br/>team tools<br/>Cloudflare]
-  CRM -->|read only,<br/>anonymized| D[(Anonymized<br/>conversations<br/>Amazon S3)]
-  P <--> E[SuperLeads<br/>team]
-  E <--> C[Constanza and her<br/>team of agents<br/>AWS in Mexico<br/>Claude on<br/>Amazon Bedrock<br/>Gemini on Vertex AI]
-  D --> N[Admissions AI<br/>NVIDIA Nemotron on<br/>Amazon SageMaker]
+  F[Families, applicants and institutions] --> CRM[(Admissions CRM)]
+  CRM --> P[Commercial team tools<br/>Cloudflare]
+  CRM -->|read only,<br/>anonymized| D[(Anonymized conversations<br/>Amazon S3)]
+  P <--> E[SuperLeads team]
+  E <--> C[Constanza and her team of agents<br/>AWS in Mexico<br/>Claude on Amazon Bedrock<br/>Gemini on Vertex AI]
+  D --> N[Admissions AI<br/>NVIDIA Nemotron on Amazon SageMaker]
   C -->|watches and<br/>reports| N
   N --> X[Blind exam]
 ```

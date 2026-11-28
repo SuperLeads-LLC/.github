@@ -53,14 +53,13 @@ El siguiente paso es que Constanza lleve las conversaciones de admisiones: prime
 ## Cómo está armado
 
 ```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 28, "rankSpacing": 38}}}%%
 flowchart TB
-  F[Familias, aspirantes<br/>e instituciones] --> CRM[(CRM de<br/>admisiones)]
-  CRM --> P[Herramientas del<br/>equipo comercial<br/>Cloudflare]
-  CRM -->|sólo lectura,<br/>anonimizado| D[(Conversaciones<br/>anónimas<br/>Amazon S3)]
-  P <--> E[Equipo de<br/>SuperLeads]
-  E <--> C[Constanza y su<br/>equipo de agentes<br/>AWS en México<br/>Claude en<br/>Amazon Bedrock<br/>Gemini en Vertex AI]
-  D --> N[IA de admisiones<br/>NVIDIA Nemotron en<br/>Amazon SageMaker]
+  F[Familias, aspirantes e instituciones] --> CRM[(CRM de admisiones)]
+  CRM --> P[Herramientas del equipo comercial<br/>Cloudflare]
+  CRM -->|sólo lectura,<br/>anonimizado| D[(Conversaciones anónimas<br/>Amazon S3)]
+  P <--> E[Equipo de SuperLeads]
+  E <--> C[Constanza y su equipo de agentes<br/>AWS en México<br/>Claude en Amazon Bedrock<br/>Gemini en Vertex AI]
+  D --> N[IA de admisiones<br/>NVIDIA Nemotron en Amazon SageMaker]
   C -->|vigila y<br/>reporta| N
   N --> X[Examen a ciegas]
 ```
